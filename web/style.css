@@ -3,9 +3,11 @@
 body { margin:0; background:#111515; color:var(--ink); font:16px/1.6 ui-sans-serif,system-ui,sans-serif; }
 body::before { content:""; position:fixed; inset:0; background:radial-gradient(ellipse at 35% 45%,#1f2b29 0,transparent 60%); pointer-events:none; }
 main { position:relative; max-width:1080px; margin:0 auto; padding:44px 38px; display:grid; grid-template-columns:minmax(280px,370px) 1fr; gap:32px 90px; align-items:center; }
-header { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #37403a; padding-bottom:24px; }
+header { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:8px; border-bottom:1px solid #37403a; padding-bottom:24px; }
 .wordmark { color:var(--ink); font-size:22px; font-weight:800; letter-spacing:.05em; text-decoration:none; line-height:1.05; }
 .wordmark span { color:var(--orange); display:block; letter-spacing:.29em; }
+header nav { display:flex; }
+header nav a { display:flex; align-items:center; min-height:44px; padding:0 6px; color:var(--ink); font-size:13px; text-underline-offset:4px; }
 header p { color:var(--muted); font-size:13px; text-align:right; margin:0; }
 .cabinet { padding:18px; background:#292d29; border:1px solid #464e43; border-radius:22px 22px 32px 32px; box-shadow:0 22px 55px #0007,inset 0 1px #78816b44; }
 .rail { display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }

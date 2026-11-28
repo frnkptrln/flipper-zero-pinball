@@ -21,7 +21,11 @@ test('native and WASM builds render the same menu and follow both table trajecto
   const temporary=mkdtempSync(join(tmpdir(),'pinball-web-test-'));
   try {
     const exe=join(temporary,'reference');
-    execFileSync(process.env.CC || 'cc',['-std=c11','-Wall','-Wextra','-Werror','tests/web_reference.c','pinball_physics.c','pinball_render.c','-lm','-o',exe],{cwd:root});
+    // Match scalar WebAssembly's separate rounding of multiplication and addition.
+    execFileSync(process.env.CC || 'cc', [
+      '-std=c11', '-Wall', '-Wextra', '-Werror', '-ffp-contract=off',
+      'tests/web_reference.c', 'pinball_physics.c', 'pinball_render.c', '-lm', '-o', exe,
+    ], {cwd: root});
     const lines=execFileSync(exe,{encoding:'utf8'}).trim().split('\n');
     const c=core();
     for (const line of lines) {

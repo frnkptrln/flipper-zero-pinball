@@ -6,9 +6,10 @@ main { position:relative; max-width:1080px; margin:0 auto; padding:44px 38px; di
 header { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:8px; border-bottom:1px solid #37403a; padding-bottom:24px; }
 .wordmark { color:var(--ink); font-size:22px; font-weight:800; letter-spacing:.05em; text-decoration:none; line-height:1.05; }
 .wordmark span { color:var(--orange); display:block; letter-spacing:.29em; }
-header nav { display:flex; }
-header nav a { display:flex; align-items:center; min-height:44px; padding:0 6px; color:var(--ink); font-size:13px; text-underline-offset:4px; }
-header p { color:var(--muted); font-size:13px; text-align:right; margin:0; }
+header nav { display:flex; align-items:center; font-size:13px; }
+header nav span { margin-right:4px; }
+header nav a { display:flex; align-items:center; min-height:44px; padding:0 5px; color:var(--ink); text-underline-offset:4px; }
+header p { color:var(--muted); font-size:13px; text-align:right; margin:0 0 0 auto; }
 .cabinet { padding:18px; background:#292d29; border:1px solid #464e43; border-radius:22px 22px 32px 32px; box-shadow:0 22px 55px #0007,inset 0 1px #78816b44; }
 .rail { display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }
 .rail>span { color:#c4ccba; font:700 11px ui-monospace,monospace; letter-spacing:.23em; }

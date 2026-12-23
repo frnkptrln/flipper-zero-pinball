@@ -136,6 +136,17 @@ static void test_tilt(void) {
     assert(g.flippers[0].angle > .49f);
 }
 
+static void test_no_resting_place(void) {
+    /* A rolling ball that nobody touches must leave the table on its own. */
+    for(unsigned table=0;table<2;table++)
+        for(int y=20;y<=90;y+=2) for(int x=5;x<=51;x+=2) for(int vx=-15;vx<=15;vx+=30) {
+            Pinball g; pinball_init(&g,table); launch(&g);
+            g.balls[0] = (PbBall){.p={(float)x,(float)y}, .v={(float)vx,0}, .active=true, .age=6};
+            for(int i=0;i<6000 && g.phase == PbPlaying;i++) pinball_advance(&g,10);
+            assert(g.phase == PbBallLost);
+        }
+}
+
 static void test_long_sessions(void) {
     for(unsigned table=0;table<2;table++) {
         Pinball g; pinball_init(&g,table);
@@ -166,6 +177,7 @@ int main(void) {
     test_lives_and_save();
     test_mission_and_multiball();
     test_tilt();
+    test_no_resting_place();
     test_long_sessions();
     puts("physics tests: ok");
     return 0;

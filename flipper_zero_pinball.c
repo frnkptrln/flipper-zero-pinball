@@ -14,7 +14,7 @@ typedef struct {
     FuriMutex* mutex;
     FuriMessageQueue* input;
     uint32_t held, best[2];
-    bool sound, haptics, speaker, vibrating, dirty;
+    bool sound, haptics, speaker, vibrating, dirty, ok_spent;
     uint32_t sound_until, vibration_until, last_save;
     uint8_t sound_priority;
 } PinballApp;
@@ -113,6 +113,8 @@ static void input(InputEvent* event, void* context) {
     if(event->type == InputTypePress) furi_message_queue_put(a->input,event,0);
 }
 static bool action(PinballApp* a, InputKey key) {
+    /* An OK press that starts, resumes or restarts a game does not also work the launcher. */
+    if(key == InputKeyOk) a->ok_spent = a->view != PbScreenGame || a->game.phase == PbGameOver;
     if(a->view == PbScreenMenu) {
         if(key == InputKeyBack) return false;
         if(key == InputKeyLeft || key == InputKeyRight) pinball_init(&a->game,1-a->game.table);
@@ -160,7 +162,7 @@ int32_t flipper_zero_pinball_app(void* context) {
             uint8_t controls = 0;
             if(held & ((1U<<InputKeyUp)|(1U<<InputKeyLeft))) controls |= PbLeft;
             if(held & ((1U<<InputKeyDown)|(1U<<InputKeyRight))) controls |= PbRight;
-            if(held & (1U<<InputKeyOk)) controls |= PbLaunch;
+            if((held & (1U<<InputKeyOk)) && !a->ok_spent) controls |= PbLaunch;
             pinball_controls(&a->game,controls); pinball_advance(&a->game,now-last);
             if(a->game.phase == PbGameOver) remember_score(a);
         } else a->game.controls = 0;

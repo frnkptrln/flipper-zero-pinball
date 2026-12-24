@@ -54,7 +54,9 @@ npm run test:browser
 
 They exercise keyboard launch, two simultaneous touch contacts, cancellation,
 pause, sound toggling and denied storage. Desktop and mobile Chromium viewports
-have been checked; physical touch devices, Safari and Firefox remain unverified.
+have been checked. On 24 December 2026 both tables were also played to the last
+ball in Firefox 162 and in WebKitGTK 2.52, Safari's engine on Linux. Safari
+itself and physical touch devices remain unverified.
 
 ## Flipper version
 

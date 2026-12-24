@@ -37,7 +37,9 @@ function update() {
   if ($('status').textContent !== message) $('status').textContent = message;
   $('table-name').textContent = ['ORBIT', 'REACTOR'][s.table];
   $('score').textContent = s.core.pb_score(); $('best').textContent = s.best[s.table]; $('lives').textContent = s.core.pb_lives();
-  $('action').textContent = {menu:'Choose table',help:'Start game',playing:'Pause',paused:'Resume',over:'Play again'}[s.state];
+  // Written only when it changes: WebKit drops a click if the text under the pointer is replaced before the release.
+  const action = {menu:'Choose table',help:'Start game',playing:'Pause',paused:'Resume',over:'Play again'}[s.state];
+  if ($('action').textContent !== action) $('action').textContent = action;
   $('menu').hidden = !['help','paused','over'].includes(s.state);
   $('launch-label').textContent = {menu:'PLAY',help:'START',paused:'RESUME',over:'AGAIN',playing:phase===0?'LAUNCH':'NUDGE'}[s.state];
   $('storage-note').hidden = s.storageAvailable;
